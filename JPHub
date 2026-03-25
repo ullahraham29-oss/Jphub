@@ -1,0 +1,58 @@
+## og block 
+
+``local ts=game:GetService("TweenService")
+
+local function ag(l)
+    for _,v in ipairs(l:GetDescendants()) do
+        if v:IsA("UIGradient") or v:IsA("UIStroke") then
+            v:Destroy()
+        end
+    end
+    l.TextStrokeTransparency=1
+
+    local g=Instance.new("UIGradient")
+    g.Rotation=0
+    g.Color=ColorSequence.new{
+        ColorSequenceKeypoint.new(0,Color3.fromRGB(255,221,0)),
+        ColorSequenceKeypoint.new(0.12,Color3.fromRGB(0,0,0)),
+        ColorSequenceKeypoint.new(0.18,Color3.fromRGB(0,0,0)),
+        ColorSequenceKeypoint.new(0.35,Color3.fromRGB(255,221,0)),
+        ColorSequenceKeypoint.new(0.45,Color3.fromRGB(0,0,0)),
+        ColorSequenceKeypoint.new(0.50,Color3.fromRGB(0,0,0)),
+        ColorSequenceKeypoint.new(0.65,Color3.fromRGB(255,221,0)),
+        ColorSequenceKeypoint.new(0.75,Color3.fromRGB(0,0,0)),
+        ColorSequenceKeypoint.new(0.80,Color3.fromRGB(0,0,0)),
+        ColorSequenceKeypoint.new(1,Color3.fromRGB(255,221,0))
+    }
+    g.Parent=l
+
+    task.spawn(function()
+        while g.Parent do
+            g.Offset=Vector2.new(-1,0)
+            local t=ts:Create(g,TweenInfo.new(4,Enum.EasingStyle.Linear),{Offset=Vector2.new(1,0)})
+            t:Play()
+            t.Completed:Wait()
+            if not g.Parent then break end
+        end
+    end)
+
+    local s=Instance.new("UIStroke")
+    s.Color=Color3.fromRGB(0,0,0)
+    s.Thickness=2
+    s.Parent=l
+end
+
+local function c(o)
+    if o:IsA("TextLabel") or o:IsA("TextButton") then
+        if o.Text and string.lower(o.Text):find("secret") then
+            o.Text=o.Text:gsub("Secret","OG")
+            ag(o)
+        end
+    end
+end
+
+for _,v in ipairs(game:GetDescendants()) do
+    c(v)
+end
+
+game.DescendantAdded:Connect(c)``
